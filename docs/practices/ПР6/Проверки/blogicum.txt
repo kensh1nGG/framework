@@ -1,0 +1,25 @@
+reformatted C:\Users\baksa\AppData\Local\Temp\tourism_correct_pr\Новый комплект\ПР6\Практикум\Блогикум\blog\data.py
+reformatted C:\Users\baksa\AppData\Local\Temp\tourism_correct_pr\Новый комплект\ПР6\Практикум\Блогикум\blog\views.py
+reformatted C:\Users\baksa\AppData\Local\Temp\tourism_correct_pr\Новый комплект\ПР6\Практикум\Блогикум\blogconfig\settings.py
+reformatted C:\Users\baksa\AppData\Local\Temp\tourism_correct_pr\Новый комплект\ПР6\Практикум\Блогикум\blogconfig\urls.py
+reformatted C:\Users\baksa\AppData\Local\Temp\tourism_correct_pr\Новый комплект\ПР6\Практикум\Блогикум\tests\test_pages.py
+
+All done! ✨ 🍰 ✨
+5 files reformatted, 3 files left unchanged.
+
+
+System check identified no issues (0 silenced).
+
+============================= test session starts =============================
+platform win32 -- Python 3.14.9, pytest-9.1.1, pluggy-1.7.0 -- C:\Users\baksa\AppData\Local\Temp\tourism_pr3_pr7\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\baksa\AppData\Local\Temp\tourism_correct_pr\Новый комплект\ПР6\Практикум\Блогикум
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.13.6
+collecting ... collected 2 items
+
+tests/test_pages.py::test_blog_pages PASSED                              [ 50%]
+tests/test_pages.py::test_blog_unknown PASSED                            [100%]
+
+============================== 2 passed in 0.28s ==============================

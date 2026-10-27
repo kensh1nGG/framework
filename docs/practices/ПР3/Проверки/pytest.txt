@@ -1,0 +1,33 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.9, pytest-9.1.1, pluggy-1.7.0 -- C:\Users\baksa\AppData\Local\Temp\tourism_pr3_pr7\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\baksa\AppData\Local\Temp\tourism_correct_pr\Проект
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.13.6
+collecting ... collected 22 items
+
+tests/test_business.py::test_create_and_find PASSED                      [  4%]
+tests/test_business.py::test_invalid_route PASSED                        [  9%]
+tests/test_business.py::test_duplicate_email PASSED                      [ 13%]
+tests/test_business.py::test_capacity_and_cancellation PASSED            [ 18%]
+tests/test_business.py::test_tourist_date_conflict PASSED                [ 22%]
+tests/test_business.py::test_unknown_entity_and_negative_group PASSED    [ 27%]
+tests/test_business.py::test_json_roundtrip PASSED                       [ 31%]
+tests/test_business.py::test_invalid_json_is_not_overwritten PASSED      [ 36%]
+tests/test_business.py::test_oop_methods_and_encapsulation PASSED        [ 40%]
+tests/test_fridge.py::test_fridge_decimal_and_search PASSED              [ 45%]
+tests/test_fridge.py::test_fridge_note_and_expiry PASSED                 [ 50%]
+tests/test_fridge.py::test_fridge_invalid PASSED                         [ 54%]
+tests/test_planning.py::test_time_rounds_up PASSED                       [ 59%]
+tests/test_planning.py::test_time_rejects_zero_speed PASSED              [ 63%]
+tests/test_planning.py::test_difficulty_boundaries PASSED                [ 68%]
+tests/test_planning.py::test_negative_elevation PASSED                   [ 72%]
+tests/test_planning.py::test_seasons PASSED                              [ 77%]
+tests/test_planning.py::test_invalid_month PASSED                        [ 81%]
+tests/test_snake.py::test_snake_cannot_reverse PASSED                    [ 86%]
+tests/test_snake.py::test_snake_grows PASSED                             [ 90%]
+tests/test_snake.py::test_apple_is_not_inside_snake PASSED               [ 95%]
+tests/test_snake.py::test_snake_self_collision PASSED                    [100%]
+
+============================= 22 passed in 0.09s ==============================

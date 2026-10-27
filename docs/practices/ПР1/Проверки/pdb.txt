@@ -1,0 +1,20 @@
+> c:\users\baksa\appdata\local\temp\tourism_correct_pr\новый комплект\пр1\код\main.py(1)<module>()
+-> """ПР1: три небольших сценария учёта туристического маршрута."""
+(Pdb) Breakpoint 1 at c:\users\baksa\appdata\local\temp\tourism_correct_pr\новый комплект\пр1\код\planning.py:10
+(Pdb) Маршрут: Тропа к лесному озеру
+> c:\users\baksa\appdata\local\temp\tourism_correct_pr\новый комплект\пр1\код\planning.py(10)estimate_minutes()
+-> return ceil(distance_km / speed_kmh * 60)
+(Pdb) 12.5
+(Pdb) 4.0
+(Pdb) 240
+(Pdb) 188
+(Pdb) --Return--
+> c:\users\baksa\appdata\local\temp\tourism_correct_pr\новый комплект\пр1\код\planning.py(10)estimate_minutes()->188
+-> return ceil(distance_km / speed_kmh * 60)
+(Pdb) Время движения: 188 мин
+Сложность: средний
+Перед выходом проверьте прогноз и состояние маршрута.
+The program finished and will be restarted
+> c:\users\baksa\appdata\local\temp\tourism_correct_pr\новый комплект\пр1\код\main.py(1)<module>()
+-> """ПР1: три небольших сценария учёта туристического маршрута."""
+(Pdb) 

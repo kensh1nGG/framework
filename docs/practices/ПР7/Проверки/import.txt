@@ -1,0 +1,1 @@
+{'routes': 6, 'tourists': 3, 'trips': 5}

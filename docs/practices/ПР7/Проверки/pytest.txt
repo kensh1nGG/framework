@@ -1,0 +1,58 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.9, pytest-9.1.1, pluggy-1.7.0 -- C:\Users\baksa\AppData\Local\Temp\tourism_pr3_pr7\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\baksa\AppData\Local\Temp\tourism_correct_pr\Проект
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.13.6
+collecting ... collected 47 items
+
+tests/test_business.py::test_create_and_find PASSED                      [  2%]
+tests/test_business.py::test_invalid_route PASSED                        [  4%]
+tests/test_business.py::test_duplicate_email PASSED                      [  6%]
+tests/test_business.py::test_capacity_and_cancellation PASSED            [  8%]
+tests/test_business.py::test_tourist_date_conflict PASSED                [ 10%]
+tests/test_business.py::test_unknown_entity_and_negative_group PASSED    [ 12%]
+tests/test_business.py::test_json_roundtrip PASSED                       [ 14%]
+tests/test_business.py::test_invalid_json_is_not_overwritten PASSED      [ 17%]
+tests/test_business.py::test_oop_methods_and_encapsulation PASSED        [ 19%]
+tests/test_fridge.py::test_fridge_decimal_and_search PASSED              [ 21%]
+tests/test_fridge.py::test_fridge_note_and_expiry PASSED                 [ 23%]
+tests/test_fridge.py::test_fridge_invalid PASSED                         [ 25%]
+tests/test_planning.py::test_time_rounds_up PASSED                       [ 27%]
+tests/test_planning.py::test_time_rejects_zero_speed PASSED              [ 29%]
+tests/test_planning.py::test_difficulty_boundaries PASSED                [ 31%]
+tests/test_planning.py::test_negative_elevation PASSED                   [ 34%]
+tests/test_planning.py::test_seasons PASSED                              [ 36%]
+tests/test_planning.py::test_invalid_month PASSED                        [ 38%]
+tests/test_snake.py::test_snake_cannot_reverse PASSED                    [ 40%]
+tests/test_snake.py::test_snake_grows PASSED                             [ 42%]
+tests/test_snake.py::test_apple_is_not_inside_snake PASSED               [ 44%]
+tests/test_snake.py::test_snake_self_collision PASSED                    [ 46%]
+tests/test_sql.py::test_import_counts_and_idempotence PASSED             [ 48%]
+tests/test_sql.py::test_foreign_keys_and_check_constraints PASSED        [ 51%]
+tests/test_sql.py::test_all_queries_and_named_results PASSED             [ 53%]
+tests/test_sql.py::test_availability_uses_capacity_and_ignores_cancellation PASSED [ 55%]
+tests/test_sql.py::test_sql_injection_is_a_value PASSED                  [ 57%]
+tests/test_sql.py::test_import_rolls_back_on_invalid_reference PASSED    [ 59%]
+tests/test_sql.py::test_sql_pages[/tourists/] PASSED                     [ 61%]
+tests/test_sql.py::test_sql_pages[/search/?date=2026-11-08&people=4] PASSED [ 63%]
+tests/test_sql.py::test_sql_pages[/stats/] PASSED                        [ 65%]
+tests/test_sql.py::test_sql_pages[/routes/?max_distance=15] PASSED       [ 68%]
+tests/test_sql.py::test_sql_pages[/routes/?open=1] PASSED                [ 70%]
+tests/test_sql.py::test_invalid_search_parameters[/search/?date=bad] PASSED [ 72%]
+tests/test_sql.py::test_invalid_search_parameters[/search/?people=-1] PASSED [ 74%]
+tests/test_sql.py::test_invalid_search_parameters[/routes/?max_distance=NaN] PASSED [ 76%]
+tests/test_sql.py::test_invalid_search_parameters[/stats/?minimum=0] PASSED [ 78%]
+tests/test_templates.py::test_template_static_and_named_links PASSED     [ 80%]
+tests/test_templates.py::test_trip_status_and_related_route PASSED       [ 82%]
+tests/test_templates.py::test_views_do_not_generate_html PASSED          [ 85%]
+tests/test_web.py::test_pages[/] PASSED                                  [ 87%]
+tests/test_web.py::test_pages[/routes/] PASSED                           [ 89%]
+tests/test_web.py::test_pages[/routes/1/] PASSED                         [ 91%]
+tests/test_web.py::test_pages[/trips/] PASSED                            [ 93%]
+tests/test_web.py::test_pages[/trips/1/] PASSED                          [ 95%]
+tests/test_web.py::test_unknown_objects_and_url PASSED                   [ 97%]
+tests/test_web.py::test_empty_route_list PASSED                          [100%]
+
+============================= 47 passed in 1.60s ==============================

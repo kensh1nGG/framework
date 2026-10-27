@@ -1,0 +1,3 @@
+{'Молоко': [{'amount': Decimal('1.5'), 'expiration_date': datetime.date(2026, 10, 30)}], 'Сыр': [{'amount': Decimal('0.3'), 'expiration_date': None}]}
+Молоко: 1.5
+Истекает: [('Молоко', Decimal('1.5'))]

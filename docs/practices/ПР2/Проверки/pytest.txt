@@ -1,0 +1,28 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.9, pytest-9.1.1, pluggy-1.7.0 -- C:\Users\baksa\AppData\Local\Temp\tourism_pr3_pr7\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\baksa\AppData\Local\Temp\tourism_correct_pr\Проект
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.13.6
+collecting ... collected 17 items
+
+tests/test_business.py::test_create_and_find PASSED                      [  5%]
+tests/test_business.py::test_invalid_route PASSED                        [ 11%]
+tests/test_business.py::test_duplicate_email PASSED                      [ 17%]
+tests/test_business.py::test_capacity_and_cancellation PASSED            [ 23%]
+tests/test_business.py::test_tourist_date_conflict PASSED                [ 29%]
+tests/test_business.py::test_unknown_entity_and_negative_group PASSED    [ 35%]
+tests/test_business.py::test_json_roundtrip PASSED                       [ 41%]
+tests/test_business.py::test_invalid_json_is_not_overwritten PASSED      [ 47%]
+tests/test_fridge.py::test_fridge_decimal_and_search PASSED              [ 52%]
+tests/test_fridge.py::test_fridge_note_and_expiry PASSED                 [ 58%]
+tests/test_fridge.py::test_fridge_invalid PASSED                         [ 64%]
+tests/test_planning.py::test_time_rounds_up PASSED                       [ 70%]
+tests/test_planning.py::test_time_rejects_zero_speed PASSED              [ 76%]
+tests/test_planning.py::test_difficulty_boundaries PASSED                [ 82%]
+tests/test_planning.py::test_negative_elevation PASSED                   [ 88%]
+tests/test_planning.py::test_seasons PASSED                              [ 94%]
+tests/test_planning.py::test_invalid_month PASSED                        [100%]
+
+============================= 17 passed in 0.11s ==============================

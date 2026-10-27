@@ -1,0 +1,108 @@
+.headers on
+.mode box
+.print QUERY: route_list
+.parameter clear
+.parameter init
+-- Q01. Список маршрутов.
+SELECT * FROM routes ORDER BY name;
+.print QUERY: tourist_list
+.parameter clear
+.parameter init
+-- Q02. Список туристов.
+SELECT * FROM tourists ORDER BY name;
+.print QUERY: routes_by_distance
+.parameter clear
+.parameter init
+.parameter set ?1 15
+-- Q03. WHERE: открытые маршруты не длиннее ? километров.
+SELECT * FROM routes WHERE is_open = 1 AND distance_km <= ?
+ORDER BY distance_km;
+.print QUERY: routes_by_status
+.parameter clear
+.parameter init
+.parameter set ?1 1
+-- Q04. WHERE: маршруты с заданным признаком доступности.
+SELECT * FROM routes WHERE is_open = ? ORDER BY name;
+.print QUERY: trip_list
+.parameter clear
+.parameter init
+-- Q05. JOIN: записи походов с именами маршрута и туриста.
+SELECT t.*,r.name AS route_name,u.name AS tourist_name
+FROM trips t JOIN routes r ON r.id=t.route_id
+JOIN tourists u ON u.id=t.tourist_id ORDER BY t.date DESC,t.id;
+.print QUERY: trip_detail
+.parameter clear
+.parameter init
+.parameter set ?1 1
+-- Q06. JOIN: сведения об одном походе, ID передаётся параметром.
+SELECT t.*,r.name AS route_name,u.name AS tourist_name,u.email
+FROM trips t JOIN routes r ON r.id=t.route_id
+JOIN tourists u ON u.id=t.tourist_id WHERE t.id=?;
+.print QUERY: route_count
+.parameter clear
+.parameter init
+-- Q07. Агрегирование: количество маршрутов.
+SELECT COUNT(*) AS total_routes FROM routes;
+.print QUERY: total_distance
+.parameter clear
+.parameter init
+-- Q08. Агрегирование: общая длина открытых маршрутов.
+SELECT COALESCE(SUM(distance_km),0) AS total_km,
+       ROUND(AVG(distance_km),2) AS average_km
+FROM routes WHERE is_open=1;
+.print QUERY: trips_by_route
+.parameter clear
+.parameter init
+-- Q09. GROUP BY: число активных выходов и людей по маршрутам.
+SELECT r.id,r.name,COUNT(t.id) AS trip_count,
+       COALESCE(SUM(t.people),0) AS total_people
+FROM routes r LEFT JOIN trips t
+ON t.route_id=r.id AND t.is_cancelled=0
+GROUP BY r.id,r.name ORDER BY trip_count DESC,r.name;
+.print QUERY: trips_by_tourist
+.parameter clear
+.parameter init
+-- Q10. GROUP BY: количество активных походов у туристов.
+SELECT u.id,u.name,COUNT(t.id) AS trip_count
+FROM tourists u LEFT JOIN trips t
+ON t.tourist_id=u.id AND t.is_cancelled=0
+GROUP BY u.id,u.name ORDER BY trip_count DESC,u.name;
+.print QUERY: available_routes
+.parameter clear
+.parameter init
+.parameter set ?1 "'2026-11-08'"
+.parameter set ?2 4
+-- Q11. JOIN, WHERE, GROUP BY, HAVING: места на дату для группы.
+SELECT r.*,r.max_people-COALESCE(SUM(t.people),0) AS remaining_places
+FROM routes r LEFT JOIN trips t
+ON t.route_id=r.id AND t.date=? AND t.is_cancelled=0
+WHERE r.is_open=1
+GROUP BY r.id
+HAVING remaining_places >= ?
+ORDER BY distance_km;
+.print QUERY: popular_routes
+.parameter clear
+.parameter init
+.parameter set ?1 2
+-- Q12. HAVING: маршруты с числом активных походов не менее ?.
+SELECT r.id,r.name,COUNT(t.id) AS trip_count
+FROM routes r JOIN trips t ON t.route_id=r.id AND t.is_cancelled=0
+GROUP BY r.id,r.name HAVING COUNT(t.id)>=?
+ORDER BY trip_count DESC,r.name;
+.print QUERY: route_detail
+.parameter clear
+.parameter init
+.parameter set ?1 1
+-- Q13. WHERE: карточка маршрута по идентификатору.
+SELECT * FROM routes WHERE id=?;
+.print QUERY: route_trips
+.parameter clear
+.parameter init
+.parameter set ?1 1
+-- Q14. JOIN и WHERE: связанные походы конкретного маршрута.
+SELECT t.*,r.name AS route_name,u.name AS tourist_name
+FROM trips t JOIN routes r ON r.id=t.route_id
+JOIN tourists u ON u.id=t.tourist_id
+WHERE t.route_id=? ORDER BY t.date DESC,t.id;
+PRAGMA integrity_check;
+PRAGMA foreign_key_check;
