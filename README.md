@@ -57,3 +57,14 @@ classmethod и property показывают декораторы методов
 pygame-ce — совместимая реализация pygame; правила проверены локальными тестами.
 При заполнении поля начинается новая игра; при столкновении со своим телом — перезапуск.
 Результат локального проекта не заменяет приёмку «Изгиба Питона» на платформе.
+
+## Текущий этап ПР5
+Создан Django-проект config и приложения homepage, routes_web, trips_web.
+Адреса: /, /routes/, /routes/<id>/, /trips/, /trips/<id>/.
+Данные — объекты Python из прежних JSON, чтение через services.py.
+Представления возвращают HttpResponse, общая оболочка — web_utils.page.
+Подключены HTML, собственный CSS и локальный Bootstrap 5.3.8 (MIT).
+В БД Django ничего не переносится: DATABASES={}, ORM, формы и auth не подключены.
+Запуск: python manage.py runserver. Проверка: python manage.py check.
+Консольная версия: python main.py --demo или python main.py.
+Переход с HTML-строк на render и шаблоны выполняется в ПР6.
