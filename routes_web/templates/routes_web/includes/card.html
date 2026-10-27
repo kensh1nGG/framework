@@ -1,0 +1,7 @@
+<article class="route-card" data-route-card>
+<p class="eyebrow">{{ route.region }}</p>
+<h2><a href="{% url 'routes:detail' route.id %}">{{ route.name }}</a></h2>
+<p class="description">{{ route.description|default:"Описание пока не добавлено"|truncatechars:95 }}</p>
+<p>{{ route.distance_km|floatformat:1 }} км · до {{ route.max_people }} человек</p>
+<span class="status {% if route.is_open %}status-open{% else %}status-closed{% endif %}">{% if route.is_open %}Доступен{% else %}Временно закрыт{% endif %}</span>
+</article>

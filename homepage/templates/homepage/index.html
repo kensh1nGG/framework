@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Главная{% endblock %}
+{% block content %}
+<section class="hero"><p class="eyebrow">СОБИРАЙТЕ МАРШРУТЫ И ВПЕЧАТЛЕНИЯ</p>
+<h1>Следующая тропа<br>начинается здесь<span style="color:#cb633e">.</span></h1>
+<p class="lead">Выбирайте маршрут по силам, планируйте группу<br>и сохраняйте историю походов.</p>
+<a class="btn btn-success mt-3" href="{% url 'routes:list' %}">Исследовать маршруты ↗</a></section>
+<section class="stats-grid" aria-label="Каталог в цифрах">
+<div class="stat"><strong>{{ route_count }}</strong><small>маршрутов в каталоге</small></div>
+<div class="stat"><strong>{{ tourist_count }}</strong><small>организатора групп</small></div>
+<div class="stat"><strong>{{ trip_count }}</strong><small>записей о походах</small></div></section>
+<div class="content-panel"><h2>Маленький план — большое путешествие</h2><p>Маршрут хранит длину, регион, сложность и лимит группы. Запись о походе связывает маршрут с туристом и датой. Отменённые записи сохраняются в истории.</p><p class="quiet mb-0">{{ today|date:"d E Y" }} · Описания маршрутов учебные.</p></div>
+{% endblock %}

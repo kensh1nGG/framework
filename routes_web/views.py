@@ -1,28 +1,17 @@
-from html import escape
+from django.http import Http404
+from django.shortcuts import render
 
-from django.http import Http404, HttpResponse
-
-from services import get_route, get_state
-from web_utils import page
+from services import get_route, get_state, trip_cards
 
 
 def route_list(request):
-    cards = []
-    for route in get_state()["routes"]:
-        cards.append(
-            '<article class="route-card">'
-            f'<p class="eyebrow">{escape(route.region)}</p>'
-            f'<h2><a href="/routes/{route.id}/">'
-            f"{escape(route.name)}</a></h2>"
-            f"<p>{route.distance_km:g} км · "
-            f"До {route.max_people} человек</p></article>"
-        )
-    content = "<h1>Маршруты</h1>" + (
-        '<div class="route-grid">' + "".join(cards) + "</div>"
-        if cards
-        else "<p>Маршрутов пока нет.</p>"
+    return render(
+        request,
+        "routes_web/list.html",
+        {
+            "routes": get_state()["routes"],
+        },
     )
-    return HttpResponse(page("Маршруты", content))
 
 
 def route_detail(request, route_id):
@@ -30,12 +19,12 @@ def route_detail(request, route_id):
         route = get_route(route_id)
     except ValueError as error:
         raise Http404("Маршрут не найден.") from error
-    status = "Доступен" if route.is_open else "Временно закрыт"
-    content = (
-        f'<p class="eyebrow">{escape(route.region)}</p>'
-        f"<h1>{escape(route.name)}</h1>"
-        f"<p>{route.distance_km:g} км · {escape(route.difficulty)}</p>"
-        f"<p>{escape(route.description)}</p><p>{status}</p>"
-        '<a href="/routes/">← Все маршруты</a>'
+    trips = [row for row in trip_cards() if row["route_id"] == route_id]
+    return render(
+        request,
+        "routes_web/detail.html",
+        {
+            "route": route,
+            "trips": trips,
+        },
     )
-    return HttpResponse(page(route.name, content))

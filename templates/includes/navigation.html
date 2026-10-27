@@ -1,0 +1,6 @@
+{% load static %}<nav class="site-nav" aria-label="Основная навигация"><div class="container nav-inner">
+<a class="brand" href="{% url 'homepage:index' %}"><img src="{% static 'img/logo.svg' %}" alt="Горная тропа">тропа.</a>
+<a href="{% url 'routes:list' %}">Маршруты</a>
+<a href="{% url 'trips:list' %}">Походы</a>
+{% block extra_navigation %}{% endblock %}
+</div></nav>

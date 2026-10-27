@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block title %}Маршруты{% endblock %}
+{% block content %}<p class="eyebrow">ВАШ АТЛАС ПУТЕШЕСТВИЙ</p><h1>Маршруты<span style="color:#cb633e">.</span></h1>
+<p class="lead">От тихого леса до горной тропы — найдите своё направление.</p>
+<label class="quick-search d-block">Поиск по карточкам<input id="quick-filter" class="form-control" placeholder="Название или регион"></label>
+<div class="route-grid">{% for route in routes %}{% include 'routes_web/includes/card.html' %}{% empty %}<p>Маршрутов пока нет.</p>{% endfor %}</div>
+<p id="quick-empty" class="mt-4" hidden>По вашему запросу ничего не найдено.</p>
+<p class="quiet mt-4">Всего маршрутов: {{ routes|length }}. Данные демонстрационные.</p>{% endblock %}

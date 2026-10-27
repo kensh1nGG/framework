@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block title %}Поход {{ trip.id }}{% endblock %}
+{% block content %}<a href="{% url 'trips:list' %}">← Все походы</a><p class="eyebrow mt-4">ЗАПИСЬ № {{ trip.id }}</p><h1>{{ trip.route_name }}</h1>
+<div class="content-panel"><p>Организатор группы: <strong>{{ trip.tourist_name }}</strong></p><p>Дата: {{ trip.date|date:"d E Y"|default:trip.date }}</p><p>Группа: {{ trip.people }} человек</p>{% include 'trips_web/includes/status.html' %}</div>
+<a class="btn btn-success" href="{% url 'routes:detail' trip.route_id %}">Открыть маршрут ↗</a>{% endblock %}
