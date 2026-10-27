@@ -29,10 +29,11 @@ def test_unknown_objects_and_url(client):
         assert client.get(url).status_code == 404
 
 
-def test_empty_route_list(client, monkeypatch):
-    monkeypatch.setattr(
-        "services.load_data",
-        lambda: {"routes": [], "tourists": [], "trips": []},
-    )
+def test_empty_route_list(client):
+    from db.database import connect
+
+    with connect() as connection:
+        with connection:
+            connection.execute("DELETE FROM routes")
     response = client.get("/routes/")
     assert "Маршрутов пока нет" in response.content.decode()

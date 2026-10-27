@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block title %}Туристы{% endblock %}
+{% block content %}<p class="eyebrow">ЛЮДИ И ИСТОРИИ</p><h1>Туристы<span style="color:#cb633e">.</span></h1><p class="lead">Организаторы групп, связанные с записями походов.</p>
+<div class="route-grid">{% for tourist in tourists %}<article class="content-panel"><h2>{{ tourist.name }}</h2><p>{{ tourist.email }}</p><span class="quiet">Участник № {{ tourist.id }}</span></article>{% empty %}<p>Туристов пока нет.</p>{% endfor %}</div>{% endblock %}

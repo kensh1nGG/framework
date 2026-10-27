@@ -2,5 +2,7 @@
 <a class="brand" href="{% url 'homepage:index' %}"><img src="{% static 'img/logo.svg' %}" alt="Горная тропа">тропа.</a>
 <a href="{% url 'routes:list' %}">Маршруты</a>
 <a href="{% url 'trips:list' %}">Походы</a>
-{% block extra_navigation %}{% endblock %}
+<a href="{% url 'homepage:tourists' %}">Туристы</a>
+<a href="{% url 'homepage:search' %}">Подбор на дату</a>
+<a href="{% url 'homepage:stats' %}">Статистика</a>
 </div></nav>

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block title %}Подбор на дату{% endblock %}
+{% block content %}<p class="eyebrow">ПЛАНИРУЙТЕ ВМЕСТЕ</p><h1>Маршрут для вашей группы<span style="color:#cb633e">.</span></h1>
+<p class="lead">Проверим доступность и оставшиеся места на выбранный день.</p>
+<form method="get" class="content-panel search-panel">
+<label>Дата выхода<input class="form-control" type="date" name="date" value="{{ selected_date }}" required></label>
+<label>Человек в группе<input class="form-control" type="number" name="people" value="{{ people }}" min="1" required></label>
+<button class="btn btn-success">Подобрать маршруты ↗</button></form>
+<div class="route-grid">{% for route in routes %}<div>{% include 'routes_web/includes/card.html' %}<p class="quiet mt-2">Свободных мест: {{ route.remaining_places }}</p></div>
+{% empty %}<div class="content-panel">На эту дату нет подходящих маршрутов. Попробуйте другой день или меньшую группу.</div>{% endfor %}</div>
+<p class="quiet mt-4">Лимит — число участников организованных групп на маршруте в день. Отменённые выходы места не занимают.</p>{% endblock %}
