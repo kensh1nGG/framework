@@ -40,10 +40,19 @@ def write_records(
     temporary.replace(path)
 
 
-def load_data(directory: Path = DATA_DIR) -> dict[str, list[dict]]:
-    return {kind: read_records(kind, directory) for kind in KINDS}
+def load_data(directory: Path = DATA_DIR) -> dict:
+    from models import Route, Tourist, Trip
+
+    classes = {"routes": Route, "tourists": Tourist, "trips": Trip}
+    try:
+        return {
+            kind: [cls.from_dict(row) for row in read_records(kind, directory)]
+            for kind, cls in classes.items()
+        }
+    except (KeyError, TypeError, ValueError) as error:
+        raise ValueError(f"Некорректные данные JSON: {error}") from error
 
 
-def save_data(data: dict[str, list[dict]], directory: Path = DATA_DIR) -> None:
+def save_data(data: dict, directory: Path = DATA_DIR) -> None:
     for kind in KINDS:
-        write_records(kind, data[kind], directory)
+        write_records(kind, [obj.to_dict() for obj in data[kind]], directory)

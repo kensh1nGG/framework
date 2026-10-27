@@ -47,7 +47,7 @@ def test_capacity_and_cancellation(data):
     assert available_places(data, 1, day) == 2
     with pytest.raises(ValueError):
         plan_trip(data, 1, 2, day, 3)
-    cancel_trip(data["trips"], trip["id"])
+    cancel_trip(data["trips"], trip.id)
     assert available_places(data, 1, day) == 8
 
 
@@ -67,7 +67,14 @@ def test_unknown_entity_and_negative_group(data):
 
 def test_json_roundtrip(data, tmp_path):
     save_data(data, tmp_path)
-    assert load_data(tmp_path) == data
+    loaded = load_data(tmp_path)
+    assert {
+        kind: [obj.to_dict() for obj in values]
+        for kind, values in loaded.items()
+    } == {
+        kind: [obj.to_dict() for obj in values]
+        for kind, values in data.items()
+    }
 
 
 def test_invalid_json_is_not_overwritten(tmp_path):
@@ -76,3 +83,21 @@ def test_invalid_json_is_not_overwritten(tmp_path):
     with pytest.raises(ValueError):
         load_data(tmp_path)
     assert path.read_text(encoding="utf-8") == "{bad"
+
+
+def test_oop_methods_and_encapsulation(data):
+    from models import Entity, Route, Tourist, Trip
+
+    route = data["routes"][0]
+    assert route.walking_minutes() == 188
+    assert isinstance(route, Entity)
+    assert isinstance(data["tourists"][0], Tourist)
+    assert isinstance(route, Route)
+    with pytest.raises(ValueError):
+        route.distance_km = -1
+    trip = Trip(1, 1, 1, date.today(), 2)
+    assert trip.is_active
+    trip.cancel()
+    assert not trip.is_active
+    assert "отменён" in str(trip)
+    assert route.to_dict()["name"] == "Озеро"

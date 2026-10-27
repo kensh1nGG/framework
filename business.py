@@ -1,122 +1,102 @@
-"""Функциональные сценарии ПР2 над коллекциями словарей."""
+"""Сценарии над коллекциями объектов, сохранённые из ПР2."""
 
 from datetime import date
 from typing import Iterator
 
-from planning import estimate_minutes
+from models import Entity, Route, Tourist, Trip
 
 
-def next_id(records: list[dict]) -> int:
-    return max((record["id"] for record in records), default=0) + 1
+def next_id(records: list[Entity]) -> int:
+    return max((record.id for record in records), default=0) + 1
 
 
-def get_record(records: list[dict], record_id: int) -> dict:
+def get_record(records: list[Entity], record_id: int) -> Entity:
     for record in records:
-        if record["id"] == record_id:
+        if record.id == record_id:
             return record
     raise ValueError("Объект не найден.")
 
 
 def add_route(
-    routes: list[dict],
+    routes: list[Route],
     name: str,
     region: str,
     distance_km: float,
     max_people: int,
     difficulty: str = "лёгкий",
     description: str = "",
-) -> dict:
-    if not name.strip() or not region.strip():
-        raise ValueError("Укажите название и регион.")
-    if distance_km <= 0 or max_people <= 0:
-        raise ValueError("Длина и вместимость должны быть положительными.")
-    record = {
-        "id": next_id(routes),
-        "name": name.strip(),
-        "region": region.strip(),
-        "distance_km": distance_km,
-        "max_people": max_people,
-        "difficulty": difficulty,
-        "is_open": True,
-        "description": description,
-    }
-    routes.append(record)
-    return record
+) -> Route:
+    route = Route(
+        next_id(routes),
+        name,
+        region,
+        distance_km,
+        max_people,
+        difficulty,
+        description=description,
+    )
+    routes.append(route)
+    return route
 
 
-def add_tourist(tourists: list[dict], name: str, email: str) -> dict:
-    if not name.strip() or "@" not in email:
-        raise ValueError("Укажите имя и корректный email.")
-    if any(item["email"].casefold() == email.casefold() for item in tourists):
+def add_tourist(tourists: list[Tourist], name: str, email: str) -> Tourist:
+    if any(item.email.casefold() == email.casefold() for item in tourists):
         raise ValueError("Email уже зарегистрирован.")
-    record = {"id": next_id(tourists), "name": name.strip(), "email": email}
-    tourists.append(record)
-    return record
+    tourist = Tourist(next_id(tourists), name, email)
+    tourists.append(tourist)
+    return tourist
 
 
 def available_places(data: dict, route_id: int, trip_date: date) -> int:
     route = get_record(data["routes"], route_id)
     used = sum(
-        trip["people"]
+        trip.people
         for trip in data["trips"]
-        if trip["route_id"] == route_id
-        and trip["date"] == trip_date.isoformat()
-        and not trip["is_cancelled"]
+        if trip.route_id == route_id
+        and trip.date == trip_date
+        and trip.is_active
     )
-    return route["max_people"] - used
+    return route.max_people - used
 
 
 def plan_trip(
     data: dict, route_id: int, tourist_id: int, trip_date: date, people: int
-) -> dict:
+) -> Trip:
     route = get_record(data["routes"], route_id)
     get_record(data["tourists"], tourist_id)
-    if people <= 0 or not route["is_open"]:
+    if people <= 0 or not route.is_open:
         raise ValueError("Проверьте размер группы и доступность маршрута.")
     if available_places(data, route_id, trip_date) < people:
         raise ValueError("Недостаточно мест на выбранную дату.")
     if any(
-        trip["tourist_id"] == tourist_id
-        and trip["date"] == trip_date.isoformat()
-        and not trip["is_cancelled"]
+        trip.tourist_id == tourist_id
+        and trip.date == trip_date
+        and trip.is_active
         for trip in data["trips"]
     ):
         raise ValueError("Турист уже записан на эту дату.")
-    trip = {
-        "id": next_id(data["trips"]),
-        "route_id": route_id,
-        "tourist_id": tourist_id,
-        "date": trip_date.isoformat(),
-        "people": people,
-        "is_cancelled": False,
-    }
+    trip = Trip(
+        next_id(data["trips"]), route_id, tourist_id, trip_date, people
+    )
     data["trips"].append(trip)
     return trip
 
 
-def cancel_trip(trips: list[dict], trip_id: int) -> None:
-    get_record(trips, trip_id)["is_cancelled"] = True
+def cancel_trip(trips: list[Trip], trip_id: int) -> None:
+    get_record(trips, trip_id).cancel()
 
 
 def iter_suitable_routes(
-    routes: list[dict], max_distance: float, people: int
-) -> Iterator[dict]:
+    routes: list[Route], max_distance: float, people: int
+) -> Iterator[Route]:
     for route in routes:
-        if (
-            route["is_open"]
-            and route["distance_km"] <= max_distance
-            and route["max_people"] >= people
-        ):
+        if route.is_suitable(max_distance, people):
             yield route
 
 
-def route_summary(route: dict) -> str:
-    minutes = estimate_minutes(route["distance_km"])
-    return (
-        f'{route["id"]}. {route["name"]} / {route["region"]} / '
-        f'{route["distance_km"]} км / от {minutes} мин'
-    )
+def route_summary(route: Route) -> str:
+    return f"{route.id}. {route} / от {route.walking_minutes()} мин"
 
 
-def sorted_routes(routes: list[dict]) -> list[dict]:
-    return sorted(routes, key=lambda route: route["distance_km"])
+def sorted_routes(routes: list[Route]) -> list[Route]:
+    return sorted(routes, key=lambda route: route.distance_km)
