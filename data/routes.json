@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "name": "Тропа к лесному озеру",
+    "region": "Карелия",
+    "distance_km": 12.5,
+    "max_people": 12,
+    "difficulty": "средний",
+    "is_open": true,
+    "description": "Сосновый лес и остановка у озера. Учебный маршрут."
+  },
+  {
+    "id": 2,
+    "name": "Вдоль реки Катунь",
+    "region": "Алтай",
+    "distance_km": 18.2,
+    "max_people": 8,
+    "difficulty": "средний",
+    "is_open": true,
+    "description": "Видовые точки вдоль реки. Учебные данные."
+  },
+  {
+    "id": 3,
+    "name": "Зелёное кольцо",
+    "region": "Московская область",
+    "distance_km": 34,
+    "max_people": 10,
+    "difficulty": "сложный",
+    "is_open": true,
+    "description": "Велосипедный кольцевой маршрут."
+  },
+  {
+    "id": 4,
+    "name": "Скалы и водопады",
+    "region": "Краснодарский край",
+    "distance_km": 9.8,
+    "max_people": 15,
+    "difficulty": "лёгкий",
+    "is_open": false,
+    "description": "Временно закрыт для организованных групп."
+  },
+  {
+    "id": 5,
+    "name": "Озёрная петля",
+    "region": "Карелия",
+    "distance_km": 16,
+    "max_people": 6,
+    "difficulty": "средний",
+    "is_open": true,
+    "description": "Водный маршрут по учебному описанию."
+  },
+  {
+    "id": 6,
+    "name": "Сосновый бор",
+    "region": "Московская область",
+    "distance_km": 7.4,
+    "max_people": 20,
+    "difficulty": "лёгкий",
+    "is_open": true,
+    "description": "Короткий маршрут для дневной прогулки."
+  }
+]

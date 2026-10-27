@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "route_id": 1,
+    "tourist_id": 1,
+    "date": "2026-11-08",
+    "people": 4,
+    "is_cancelled": false
+  },
+  {
+    "id": 2,
+    "route_id": 1,
+    "tourist_id": 2,
+    "date": "2026-11-08",
+    "people": 5,
+    "is_cancelled": false
+  },
+  {
+    "id": 3,
+    "route_id": 2,
+    "tourist_id": 1,
+    "date": "2026-11-09",
+    "people": 3,
+    "is_cancelled": false
+  },
+  {
+    "id": 4,
+    "route_id": 3,
+    "tourist_id": 3,
+    "date": "2026-11-10",
+    "people": 2,
+    "is_cancelled": true
+  },
+  {
+    "id": 5,
+    "route_id": 5,
+    "tourist_id": 2,
+    "date": "2026-10-20",
+    "people": 2,
+    "is_cancelled": false
+  }
+]
