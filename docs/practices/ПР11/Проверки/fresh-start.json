@@ -1,0 +1,8 @@
+{
+  "/": 200,
+  "/routes/": 200,
+  "/trips/new/": 200,
+  "/search/?date=2026-11-08&people=3": 200,
+  "/static/style.css": 200,
+  "/admin/login/": 200
+}

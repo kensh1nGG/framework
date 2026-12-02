@@ -1,0 +1,18 @@
+{
+  "counts": {
+    "routes": [
+      6,
+      6
+    ],
+    "tourists": [
+      3,
+      3
+    ],
+    "trips": [
+      5,
+      5
+    ]
+  },
+  "ids_and_relations_match": true,
+  "legacy_sha256": "79b591c57acf2348eac0c11cd667fc0c1f89cd59c6880f1e2c6599c083840a58"
+}

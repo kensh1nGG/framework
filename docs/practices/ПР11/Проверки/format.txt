@@ -1,0 +1,4 @@
+reformatted C:\Users\baksa\AppData\Local\Temp\tourism_pr9_11\������\trips_web\forms.py
+
+All done! \u2728 \U0001f370 \u2728
+1 file reformatted, 60 files left unchanged.

@@ -1,0 +1,7 @@
+Без оптимизации: 11 запросов, 5 строк
+select_related: 1 запросов, 5 строк
+SELECT "trips_web_trip"."id", "trips_web_trip"."route_id", "trips_web_trip"."tourist_id", "trips_web_trip"."date", "trips_web_trip"."people", "trips_web_trip"."status", "routes_web_route"."id", "routes_web_route"."name", "routes_web_route"."region", "routes_web_route"."distance_km", "routes_web_route"."max_people", "routes_web_route"."difficulty", "routes_web_route"."is_open", "routes_web_route"."description", "routes_web_route"."slug", "routes_web_route"."distance_m", "trips_web_tourist"."id", "trips_web_tourist"."name", "trips_web_tourist"."email" FROM "trips_web_trip" INNER JOIN "routes_web_route" ON ("trips_web_trip"."route_id" = "routes_web_route"."id") INNER JOIN "trips_web_tourist" ON ("trips_web_trip"."tourist_id" = "trips_web_tourist"."id") WHERE "trips_web_trip"."status" = active ORDER BY "trips_web_trip"."date" DESC, "trips_web_trip"."id" DESC
+7 0 62 SEARCH trips_web_trip USING INDEX trips_web_trip_status_99983037 (status=?)
+14 0 45 SEARCH routes_web_route USING INTEGER PRIMARY KEY (rowid=?)
+17 0 45 SEARCH trips_web_tourist USING INTEGER PRIMARY KEY (rowid=?)
+43 0 0 USE TEMP B-TREE FOR ORDER BY

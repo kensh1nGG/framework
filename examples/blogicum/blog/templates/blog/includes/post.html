@@ -1,0 +1,1 @@
+<article><h2><a href="{% url 'detail' post.pk %}">{{ post.title }}</a></h2><p>{{ post.text|truncatewords:30 }}</p><small>{{ post.author }} · {{ post.pub_date }} · {{ post.category }}</small></article>
