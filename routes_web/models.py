@@ -20,6 +20,10 @@ class Route(models.Model):
     is_open = models.BooleanField("Открыт", default=True)
     description = models.TextField("Описание", blank=True)
 
+    image = models.ImageField(
+        "Изображение", upload_to="routes/%Y/%m/", blank=True
+    )
+
     slug = models.SlugField(
         "Адрес страницы", max_length=180, unique=True, blank=True
     )

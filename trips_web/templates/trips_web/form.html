@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block title %}{% if trip.pk %}Редактировать поход{% else %}Новый поход{% endif %}{% endblock %}
+{% block content %}<a href="{% url 'trips:list' %}">← Все походы</a><p class="eyebrow mt-4">ПЛАНИРУЕМ ВЫХОД</p><h1>{% if trip.pk %}Редактировать поход{% else %}Новый поход{% endif %}</h1>
+<p class="lead">Выберите маршрут, организатора, дату и размер группы.</p>
+<form method="post" class="content-panel edit-form" novalidate>{% csrf_token %}{% include 'includes/form_fields.html' %}<button class="btn btn-success">Сохранить поход</button> <a class="btn btn-outline-secondary" href="{% url 'trips:list' %}">Вернуться</a></form>{% endblock %}

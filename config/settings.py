@@ -63,3 +63,6 @@ ENABLE_DEBUG_TOOLBAR = DEBUG and os.getenv("TOURISM_TOOLBAR") == "1"
 if ENABLE_DEBUG_TOOLBAR:
     INSTALLED_APPS += ["debug_toolbar"]
     MIDDLEWARE.insert(0, "debug_toolbar.middleware.DebugToolbarMiddleware")
+
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media"

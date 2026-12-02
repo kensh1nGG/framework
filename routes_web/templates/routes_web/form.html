@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% block title %}Редактирование маршрута{% endblock %}{% block content %}<a href="{% url 'routes:list' %}">← Все маршруты</a><p class="eyebrow mt-4">КАТАЛОГ ПУТЕШЕСТВИЙ</p><h1>{% if route.pk %}Редактировать маршрут{% else %}Новый маршрут{% endif %}</h1>
+<form method="post" enctype="multipart/form-data" class="content-panel edit-form" novalidate>{% csrf_token %}{% include 'includes/form_fields.html' %}<button class="btn btn-success">Сохранить маршрут</button></form>{% endblock %}

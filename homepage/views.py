@@ -5,6 +5,7 @@ from django.shortcuts import render
 from routes_web.models import Route
 from trips_web.models import Tourist, Trip
 from services import available_routes
+from .forms import AvailabilityForm
 
 
 def index(request):
@@ -27,22 +28,23 @@ def tourist_list(request):
 
 
 def availability(request):
-    selected_date = request.GET.get("date", date.today().isoformat())
-    try:
-        day = date.fromisoformat(selected_date)
-        people = int(request.GET.get("people", "1"))
-        if people < 1:
-            raise ValueError
-    except (ValueError, TypeError):
-        return HttpResponseBadRequest("Проверьте дату и размер группы.")
+    data = request.GET.copy()
+    data.setdefault("date", date.today().isoformat())
+    data.setdefault("people", "1")
+    form = AvailabilityForm(data)
+    valid = form.is_valid()
+    routes = (
+        available_routes(
+            form.cleaned_data["date"], form.cleaned_data["people"]
+        )
+        if valid
+        else Route.objects.none()
+    )
     return render(
         request,
         "homepage/search.html",
-        {
-            "routes": available_routes(day, people),
-            "selected_date": selected_date,
-            "people": people,
-        },
+        {"form": form, "routes": routes},
+        status=200 if valid else 400,
     )
 
 

@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block title %}Изменение недоступно{% endblock %}{% block content %}<h1>Изменение недоступно</h1><p>Этот поход уже отменён или завершён. История сохраняется.</p><a href="{% url 'trips:detail' trip.pk %}">Вернуться к походу</a>{% endblock %}
