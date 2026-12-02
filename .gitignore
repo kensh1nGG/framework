@@ -10,3 +10,4 @@ data/*.sqlite
 media/
 backups/
 .env
+~$*
