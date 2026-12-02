@@ -12,7 +12,7 @@ def available_routes(day, people):
             used=Coalesce(
                 Sum(
                     "trips__people",
-                    filter=Q(trips__date=day, trips__is_cancelled=False),
+                    filter=Q(trips__date=day, trips__status="active"),
                 ),
                 Value(0),
             ),

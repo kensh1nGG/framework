@@ -54,13 +54,13 @@ def statistics(request):
     except ValueError:
         return HttpResponseBadRequest("Минимум должен быть положительным.")
     routes = Route.objects.annotate(
-        trip_count=Count("trips", filter=Q(trips__is_cancelled=False)),
+        trip_count=Count("trips", filter=Q(trips__status="active")),
         total_people=Sum(
-            "trips__people", filter=Q(trips__is_cancelled=False), default=0
+            "trips__people", filter=Q(trips__status="active"), default=0
         ),
     )
     tourists = Tourist.objects.annotate(
-        trip_count=Count("trips", filter=Q(trips__is_cancelled=False))
+        trip_count=Count("trips", filter=Q(trips__status="active"))
     )
     return render(
         request,
@@ -75,5 +75,8 @@ def statistics(request):
             "tourist_stats": tourists,
             "popular": routes.filter(trip_count__gte=minimum),
             "minimum": minimum,
+            "status_counts": Trip.objects.values("status")
+            .annotate(total=Count("pk"))
+            .order_by("status"),
         },
     )

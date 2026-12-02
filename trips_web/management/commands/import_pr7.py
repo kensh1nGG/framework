@@ -49,6 +49,12 @@ class Command(BaseCommand):
                     ("trips", Trip),
                 ]:
                     for row in rows[name]:
+                        if name == "trips":
+                            row["status"] = (
+                                "cancelled"
+                                if row.pop("is_cancelled")
+                                else "active"
+                            )
                         obj = model(**row)
                         obj.full_clean()
                         obj.save(force_insert=True)

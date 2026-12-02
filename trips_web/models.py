@@ -17,7 +17,37 @@ class Tourist(models.Model):
         return self.name
 
 
+class TripQuerySet(models.QuerySet):
+    def active(self):
+        return self.filter(status="active")
+
+    def cancelled(self):
+        return self.filter(status="cancelled")
+
+    def completed(self):
+        return self.filter(status="completed")
+
+    def on_date(self, day):
+        return self.filter(date=day)
+
+    def with_details(self):
+        return self.select_related("route", "tourist")
+
+    def search(self, text):
+        return self.filter(
+            models.Q(route__name__icontains=text)
+            | models.Q(tourist__name__icontains=text)
+        )
+
+
 class Trip(models.Model):
+    class Status(models.TextChoices):
+        ACTIVE = "active", "Активный"
+        CANCELLED = "cancelled", "Отменён"
+        COMPLETED = "completed", "Завершён"
+
+    objects = TripQuerySet.as_manager()
+
     route = models.ForeignKey(
         "routes_web.Route",
         verbose_name="Маршрут",
@@ -34,7 +64,13 @@ class Trip(models.Model):
     people = models.PositiveIntegerField(
         "Человек", validators=[MinValueValidator(1)]
     )
-    is_cancelled = models.BooleanField("Отменён", default=False)
+    status = models.CharField(
+        "Статус",
+        max_length=12,
+        choices=Status.choices,
+        default=Status.ACTIVE,
+        db_index=True,
+    )
 
     class Meta:
         verbose_name = "Поход"
@@ -46,13 +82,17 @@ class Trip(models.Model):
             ),
             models.UniqueConstraint(
                 fields=["tourist", "date"],
-                condition=models.Q(is_cancelled=False),
-                name="tourist_active_date",
+                condition=models.Q(status="active"),
+                name="tourist_active_status_date",
             ),
         ]
 
     def __str__(self):
         return f"{self.route} — {self.date}"
+
+    @property
+    def is_cancelled(self):
+        return self.status == self.Status.CANCELLED
 
     @property
     def route_name(self):
@@ -73,7 +113,7 @@ class Trip(models.Model):
             return
         if not self.route.is_open:
             raise ValidationError({"route": "Маршрут временно закрыт."})
-        others = Trip.objects.filter(is_cancelled=False).exclude(pk=self.pk)
+        others = Trip.objects.active().exclude(pk=self.pk)
         if others.filter(tourist_id=self.tourist_id, date=self.date).exists():
             raise ValidationError(
                 {"date": "У организатора уже есть активный поход на эту дату."}

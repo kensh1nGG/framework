@@ -1,1 +1,1 @@
-<span class="status {% if trip.is_cancelled %}status-closed{% else %}status-open{% endif %}">{% if trip.is_cancelled %}Отменён{% else %}Активен{% endif %}</span>
+<span class="status {% if trip.status == 'cancelled' %}status-closed{% else %}status-open{% endif %}">{{ trip.get_status_display }}</span>

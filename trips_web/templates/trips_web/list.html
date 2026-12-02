@@ -2,7 +2,7 @@
 {% block content %}<p class="eyebrow">ПЛАНЫ И ИСТОРИЯ</p><h1>Походы<span style="color:#cb633e">.</span></h1>
 <p class="lead">Маршрут, дата и группа — детали каждого выхода.</p>
 <form method="get" class="content-panel search-panel">
-<label>Маршрут<select name="route" class="form-select"><option value="">Все</option>{% for route in routes %}<option value="{{ route.pk }}" {% if filters.route == route.pk|stringformat:"s" %}selected{% endif %}>{{ route.name }}</option>{% endfor %}</select></label>
+<label>Поиск<input class="form-control" name="q" value="{{ filters.q }}" placeholder="Маршрут или турист"></label><label>Маршрут<select name="route" class="form-select"><option value="">Все</option>{% for route in routes %}<option value="{{ route.pk }}" {% if filters.route == route.pk|stringformat:"s" %}selected{% endif %}>{{ route.name }}</option>{% endfor %}</select></label>
 <label>Дата<input class="form-control" type="date" name="date" value="{{ filters.date }}"></label>
 <label>Статус<select class="form-select" name="cancelled"><option value="">Все</option><option value="0" {% if filters.cancelled == '0' %}selected{% endif %}>Активные</option><option value="1" {% if filters.cancelled == '1' %}selected{% endif %}>Отменённые</option></select></label>
 <label>Сортировка<select class="form-select" name="sort"><option value="-date" {% if sort == '-date' %}selected{% endif %}>Сначала новые</option><option value="date" {% if sort == 'date' %}selected{% endif %}>Сначала ранние</option><option value="people" {% if sort == 'people' %}selected{% endif %}>По числу людей</option><option value="route__name" {% if sort == 'route__name' %}selected{% endif %}>По маршруту</option></select></label>

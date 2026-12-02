@@ -24,8 +24,10 @@ def route_list(request):
     )
 
 
-def route_detail(request, route_id):
-    route = get_object_or_404(Route, pk=route_id)
+def route_detail(request, route_id=None, slug=None):
+    route = get_object_or_404(
+        Route, **({"pk": route_id} if route_id else {"slug": slug})
+    )
     return render(
         request,
         "routes_web/detail.html",

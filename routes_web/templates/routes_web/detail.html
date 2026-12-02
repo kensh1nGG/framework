@@ -1,7 +1,7 @@
 {% extends 'base.html' %}{% block title %}{{ route.name }}{% endblock %}
 {% block content %}<a href="{% url 'routes:list' %}">← Все маршруты</a>
 <p class="eyebrow mt-4">{{ route.region }}</p><h1>{{ route.name }}</h1>
-<p class="lead">{{ route.distance_km|floatformat:1 }} км · {{ route.difficulty|capfirst }} · до {{ route.max_people }} человек</p>
+<p class="quiet">{{ route.distance_m }} метров · <a href="{{ route.get_absolute_url }}">Постоянная ссылка</a></p><p class="lead">{{ route.distance_km|floatformat:1 }} км · {{ route.difficulty|capfirst }} · до {{ route.max_people }} человек</p>
 <p class="page-description">{{ route.description|default:"Описание пока не добавлено" }}</p>
 <span class="status {% if route.is_open %}status-open{% else %}status-closed{% endif %}">{% if route.is_open %}Маршрут доступен{% else %}Временно закрыт{% endif %}</span>
 <section class="content-panel"><h2>Походы по маршруту</h2>

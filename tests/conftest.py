@@ -31,4 +31,10 @@ def orm_seed(db):
                 encoding="utf-8"
             )
         )
-        model.objects.bulk_create([model(**row) for row in rows])
+        if name == "trips":
+            for row in rows:
+                row["status"] = (
+                    "cancelled" if row.pop("is_cancelled") else "active"
+                )
+        for row in rows:
+            model.objects.create(**row)

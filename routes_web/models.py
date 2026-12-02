@@ -1,5 +1,10 @@
 from django.core.validators import MinValueValidator
 from django.db import models
+from django.db.models.functions import Cast
+from django.urls import reverse
+from django.utils.text import slugify
+from uuid import uuid4
+from django.core.exceptions import ValidationError
 
 
 class Route(models.Model):
@@ -14,6 +19,39 @@ class Route(models.Model):
     difficulty = models.CharField("Сложность", max_length=30)
     is_open = models.BooleanField("Открыт", default=True)
     description = models.TextField("Описание", blank=True)
+
+    slug = models.SlugField(
+        "Адрес страницы", max_length=180, unique=True, blank=True
+    )
+    distance_m = models.GeneratedField(
+        expression=Cast(
+            models.F("distance_km") * 1000, output_field=models.IntegerField()
+        ),
+        output_field=models.IntegerField(),
+        db_persist=True,
+        verbose_name="Длина в метрах",
+    )
+
+    def get_absolute_url(self):
+        return reverse("routes:by_slug", kwargs={"slug": self.slug})
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = (slugify(self.name) or "route") + "-" + uuid4().hex[:8]
+        super().save(*args, **kwargs)
+
+    def clean(self):
+        super().clean()
+        if self.pk and self.max_people:
+            totals = (
+                self.trips.filter(status="active")
+                .values("date")
+                .annotate(total=models.Sum("people"))
+            )
+            if totals.filter(total__gt=self.max_people).exists():
+                raise ValidationError(
+                    {"max_people": "Лимит меньше текущей записи групп."}
+                )
 
     class Meta:
         verbose_name = "Маршрут"
