@@ -30,10 +30,10 @@ def test_unknown_objects_and_url(client):
 
 
 def test_empty_route_list(client):
-    from db.database import connect
+    from trips_web.models import Trip
+    from routes_web.models import Route
 
-    with connect() as connection:
-        with connection:
-            connection.execute("DELETE FROM routes")
+    Trip.objects.all().delete()
+    Route.objects.all().delete()
     response = client.get("/routes/")
     assert "Маршрутов пока нет" in response.content.decode()

@@ -1,44 +1,36 @@
 from math import isfinite
-
-from django.http import Http404, HttpResponseBadRequest
-from django.shortcuts import render
-
-from db.database import fetch_all, fetch_one
+from django.http import HttpResponseBadRequest
+from django.shortcuts import get_object_or_404, render
+from .models import Route
 
 
 def route_list(request):
-    max_distance = request.GET.get("max_distance", "")
-    if max_distance:
+    routes = Route.objects.all()
+    maximum = request.GET.get("max_distance", "")
+    if maximum:
         try:
-            distance = float(max_distance)
+            distance = float(maximum)
             if not isfinite(distance) or distance <= 0:
                 raise ValueError
         except ValueError:
             return HttpResponseBadRequest("Укажите положительную длину.")
-        routes = fetch_all("routes_by_distance", (distance,))
-    elif request.GET.get("open") == "1":
-        routes = fetch_all("routes_by_status", (1,))
-    else:
-        routes = fetch_all("route_list")
+        routes = routes.filter(distance_km__lte=distance)
+    if request.GET.get("open") == "1":
+        routes = routes.filter(is_open=True)
     return render(
         request,
         "routes_web/list.html",
-        {
-            "routes": routes,
-            "max_distance": max_distance,
-        },
+        {"routes": routes, "max_distance": maximum},
     )
 
 
 def route_detail(request, route_id):
-    route = fetch_one("route_detail", (route_id,))
-    if route is None:
-        raise Http404("Маршрут не найден.")
+    route = get_object_or_404(Route, pk=route_id)
     return render(
         request,
         "routes_web/detail.html",
         {
             "route": route,
-            "trips": fetch_all("route_trips", (route_id,)),
+            "trips": route.trips.select_related("tourist", "route"),
         },
     )

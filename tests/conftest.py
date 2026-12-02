@@ -12,3 +12,23 @@ def database(tmp_path, monkeypatch):
     import_data(target=path)
     monkeypatch.setattr(sql_database, "DB_PATH", path)
     return path
+
+
+@pytest.fixture(autouse=True)
+def orm_seed(db):
+    import json
+    from django.conf import settings
+    from routes_web.models import Route
+    from trips_web.models import Tourist, Trip
+
+    for name, model in [
+        ("routes", Route),
+        ("tourists", Tourist),
+        ("trips", Trip),
+    ]:
+        rows = json.loads(
+            (settings.BASE_DIR / "data" / f"{name}.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        model.objects.bulk_create([model(**row) for row in rows])

@@ -1,9 +1,10 @@
 from datetime import date
-
+from django.db.models import Avg, Count, Q, Sum
 from django.http import HttpResponseBadRequest
 from django.shortcuts import render
-
-from db.database import fetch_all, fetch_one
+from routes_web.models import Route
+from trips_web.models import Tourist, Trip
+from services import available_routes
 
 
 def index(request):
@@ -11,9 +12,9 @@ def index(request):
         request,
         "homepage/index.html",
         {
-            "route_count": fetch_one("route_count")["total_routes"],
-            "tourist_count": len(fetch_all("tourist_list")),
-            "trip_count": len(fetch_all("trip_list")),
+            "route_count": Route.objects.count(),
+            "tourist_count": Tourist.objects.count(),
+            "trip_count": Trip.objects.count(),
             "today": date.today(),
         },
     )
@@ -21,28 +22,24 @@ def index(request):
 
 def tourist_list(request):
     return render(
-        request,
-        "homepage/tourists.html",
-        {
-            "tourists": fetch_all("tourist_list"),
-        },
+        request, "homepage/tourists.html", {"tourists": Tourist.objects.all()}
     )
 
 
 def availability(request):
     selected_date = request.GET.get("date", date.today().isoformat())
     try:
-        date.fromisoformat(selected_date)
+        day = date.fromisoformat(selected_date)
         people = int(request.GET.get("people", "1"))
-        if people <= 0:
+        if people < 1:
             raise ValueError
-    except ValueError:
+    except (ValueError, TypeError):
         return HttpResponseBadRequest("Проверьте дату и размер группы.")
     return render(
         request,
         "homepage/search.html",
         {
-            "routes": fetch_all("available_routes", (selected_date, people)),
+            "routes": available_routes(day, people),
             "selected_date": selected_date,
             "people": people,
         },
@@ -52,19 +49,31 @@ def availability(request):
 def statistics(request):
     try:
         minimum = int(request.GET.get("minimum", "2"))
-        if minimum <= 0:
+        if minimum < 1:
             raise ValueError
     except ValueError:
         return HttpResponseBadRequest("Минимум должен быть положительным.")
+    routes = Route.objects.annotate(
+        trip_count=Count("trips", filter=Q(trips__is_cancelled=False)),
+        total_people=Sum(
+            "trips__people", filter=Q(trips__is_cancelled=False), default=0
+        ),
+    )
+    tourists = Tourist.objects.annotate(
+        trip_count=Count("trips", filter=Q(trips__is_cancelled=False))
+    )
     return render(
         request,
         "homepage/stats.html",
         {
-            "total_routes": fetch_one("route_count")["total_routes"],
-            "distance": fetch_one("total_distance"),
-            "route_stats": fetch_all("trips_by_route"),
-            "tourist_stats": fetch_all("trips_by_tourist"),
-            "popular": fetch_all("popular_routes", (minimum,)),
+            "total_routes": Route.objects.count(),
+            "distance": Route.objects.filter(is_open=True).aggregate(
+                total_km=Sum("distance_km", default=0),
+                average_km=Avg("distance_km", default=0),
+            ),
+            "route_stats": routes,
+            "tourist_stats": tourists,
+            "popular": routes.filter(trip_count__gte=minimum),
             "minimum": minimum,
         },
     )

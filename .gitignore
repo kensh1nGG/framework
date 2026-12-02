@@ -5,3 +5,8 @@ __pycache__/
 *.pyc
 data/*.sqlite
 *.log
+
+*.sqlite3
+media/
+backups/
+.env

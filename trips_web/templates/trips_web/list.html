@@ -1,6 +1,12 @@
 {% extends 'base.html' %}{% block title %}Походы{% endblock %}
 {% block content %}<p class="eyebrow">ПЛАНЫ И ИСТОРИЯ</p><h1>Походы<span style="color:#cb633e">.</span></h1>
 <p class="lead">Маршрут, дата и группа — детали каждого выхода.</p>
+<form method="get" class="content-panel search-panel">
+<label>Маршрут<select name="route" class="form-select"><option value="">Все</option>{% for route in routes %}<option value="{{ route.pk }}" {% if filters.route == route.pk|stringformat:"s" %}selected{% endif %}>{{ route.name }}</option>{% endfor %}</select></label>
+<label>Дата<input class="form-control" type="date" name="date" value="{{ filters.date }}"></label>
+<label>Статус<select class="form-select" name="cancelled"><option value="">Все</option><option value="0" {% if filters.cancelled == '0' %}selected{% endif %}>Активные</option><option value="1" {% if filters.cancelled == '1' %}selected{% endif %}>Отменённые</option></select></label>
+<label>Сортировка<select class="form-select" name="sort"><option value="-date" {% if sort == '-date' %}selected{% endif %}>Сначала новые</option><option value="date" {% if sort == 'date' %}selected{% endif %}>Сначала ранние</option><option value="people" {% if sort == 'people' %}selected{% endif %}>По числу людей</option><option value="route__name" {% if sort == 'route__name' %}selected{% endif %}>По маршруту</option></select></label>
+<button class="btn btn-success">Применить</button><a href="{% url 'trips:list' %}">Сбросить</a></form>
 <div class="content-panel table-wrap"><table class="table align-middle"><thead><tr><th>Маршрут</th><th>Организатор группы</th><th>Дата</th><th>Людей</th><th>Статус</th></tr></thead><tbody>
 {% for trip in trips %}<tr><td><a href="{% url 'trips:detail' trip.id %}">{{ trip.route_name }}</a></td><td>{{ trip.tourist_name }}</td><td>{{ trip.date|date:"d.m.Y"|default:trip.date }}</td><td>{{ trip.people }}</td><td>{% include 'trips_web/includes/status.html' %}</td></tr>
-{% empty %}<tr><td colspan="5">Походов пока нет.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}
+{% empty %}<tr><td colspan="5">Походов пока нет.</td></tr>{% endfor %}</tbody></table></div><nav aria-label="Страницы">{% if page_obj.has_previous %}<a href="?{{ filter_query }}&page={{ page_obj.previous_page_number }}">← Назад</a>{% endif %} Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }} {% if page_obj.has_next %}<a href="?{{ filter_query }}&page={{ page_obj.next_page_number }}">Далее →</a>{% endif %}</nav>{% endblock %}
